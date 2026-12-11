@@ -21,6 +21,7 @@
             --accent-tesla-glow: rgba(239, 68, 68, 0.25);
             --success: #10b981;
             --warning: #f59e0b;
+            --fuel-color: #f97316;
         }
 
         * {
@@ -31,7 +32,7 @@
 
         body {
             margin: 0;
-            padding: env(safe-area-inset-top, 20px) 16px env(safe-area-inset-bottom, 24px) 16px;
+            padding: env(safe-area-inset-top, 20px) 16px env(safe-area-inset-bottom, 28px) 16px;
             background-color: var(--bg-color);
             color: var(--text-primary);
             min-height: 100vh;
@@ -45,23 +46,23 @@
             max-width: 480px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
 
         header {
             text-align: center;
-            padding-top: 8px;
+            padding-top: 6px;
         }
 
         header h1 {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 700;
             margin: 0;
             letter-spacing: -0.02em;
         }
 
         header p {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-secondary);
             margin: 4px 0 0 0;
         }
@@ -81,7 +82,7 @@
             background: transparent;
             border: 2px solid transparent;
             border-radius: 12px;
-            padding: 12px 8px;
+            padding: 11px 8px;
             color: var(--text-secondary);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -133,8 +134,8 @@
         }
 
         .card-title {
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             color: var(--text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -154,12 +155,12 @@
         }
 
         .label-row span {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
         }
 
         .pct-badge {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 8px;
@@ -218,7 +219,7 @@
 
         /* Visual Battery Bar */
         .battery-bar-container {
-            height: 16px;
+            height: 14px;
             background: #0f172a;
             border-radius: 8px;
             overflow: hidden;
@@ -246,10 +247,11 @@
         }
 
         .summary-stats {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
             background: #0f172a;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 12px;
             font-size: 0.85rem;
         }
@@ -259,18 +261,24 @@
             flex-direction: column;
         }
 
+        .summary-stats .lbl {
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+        }
+
         .summary-stats .val {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--text-primary);
             margin-top: 2px;
         }
 
-        /* Start Time Input */
+        /* End Time Input */
         .time-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
         input[type="time"] {
@@ -278,9 +286,9 @@
             color: var(--text-primary);
             border: 1px solid var(--card-border);
             border-radius: 10px;
-            padding: 8px 12px;
+            padding: 7px 11px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             outline: none;
         }
 
@@ -292,7 +300,7 @@
 
         .results-table th {
             text-align: left;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--text-secondary);
             padding-bottom: 10px;
             border-bottom: 1px solid var(--card-border);
@@ -305,52 +313,212 @@
         }
 
         .results-table td {
-            padding: 13px 4px;
+            padding: 11px 4px;
             border-bottom: 1px solid rgba(51, 65, 85, 0.5);
             vertical-align: middle;
         }
 
         .results-table tr:last-child td {
             border-bottom: none;
-            padding-bottom: 4px;
+            padding-bottom: 2px;
+        }
+
+        .results-table tr.wallbox-row {
+            background: rgba(14, 165, 233, 0.05);
         }
 
         .amp-badge {
             display: inline-block;
             font-weight: 700;
-            font-size: 0.95rem;
-            padding: 4px 10px;
+            font-size: 0.9rem;
+            padding: 4px 9px;
             border-radius: 8px;
             background: #0f172a;
             border: 1px solid var(--card-border);
         }
 
+        .amp-badge.wallbox {
+            border-color: rgba(14, 165, 233, 0.45);
+            color: #38bdf8;
+        }
+
         .power-sub {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--text-secondary);
             margin-top: 3px;
         }
 
         .duration-val {
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--text-primary);
         }
 
-        .end-time-val {
-            font-size: 0.95rem;
-            font-weight: 600;
+        .start-time-val {
+            font-size: 0.98rem;
+            font-weight: 700;
             color: var(--success);
         }
 
-        .end-day-tag {
-            font-size: 0.7rem;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
+        .day-tag {
+            font-size: 0.68rem;
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--warning);
             padding: 2px 5px;
             border-radius: 4px;
             margin-left: 4px;
+            font-weight: 700;
+        }
+
+        /* Cost & Fuel Comparison Section */
+        .cost-inputs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .cost-input-box {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cost-input-box label {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .input-unit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .input-unit-row input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 2px 0;
+            outline: none;
+        }
+
+        .input-unit-row input:focus {
+            border-bottom-color: var(--accent-zoe);
+        }
+
+        .input-unit-row span {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .cost-cards-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .cost-result-box {
+            background: #0f172a;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .cost-result-box.elec {
+            border-left: 3px solid var(--success);
+        }
+
+        .cost-result-box.fuel {
+            border-left: 3px solid var(--fuel-color);
+        }
+
+        .cost-result-box .title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .cost-result-box .amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 4px 0 2px 0;
+        }
+
+        .cost-result-box.elec .amount {
+            color: var(--success);
+        }
+
+        .cost-result-box.fuel .amount {
+            color: var(--fuel-color);
+        }
+
+        .cost-result-box .sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            line-height: 1.25;
+        }
+
+        .savings-banner {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 12px;
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .savings-banner .lbl {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .savings-banner .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        .comp-table th {
+            text-align: left;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .comp-table th:not(:first-child),
+        .comp-table td:not(:first-child) {
+            text-align: right;
+        }
+
+        .comp-table td {
+            padding: 9px 2px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+        }
+
+        .comp-table tr:last-child td {
+            border-bottom: none;
+            font-weight: 700;
         }
 
         /* Accordion / Settings for SOH & Efficiency */
@@ -393,7 +561,7 @@
         }
 
         .setting-item input[type="number"] {
-            width: 72px;
+            width: 76px;
             background: #0f172a;
             border: 1px solid var(--card-border);
             color: var(--text-primary);
@@ -416,7 +584,7 @@
 <div class="container">
     <header>
         <h1>⚡ Programmation Charge VE</h1>
-        <p>Calculateur de durée selon l'intensité (230V)</p>
+        <p>Calculateur de durée, heure de départ et coût</p>
     </header>
 
     <!-- Sélection du véhicule -->
@@ -471,15 +639,15 @@
 
         <div class="summary-stats">
             <div>
-                <span style="color:var(--text-secondary); font-size:0.75rem;">Gain souhaité</span>
+                <span class="lbl">Gain / Autonomie</span>
                 <span class="val" id="stat-delta">+55 %</span>
             </div>
             <div>
-                <span style="color:var(--text-secondary); font-size:0.75rem;">Énergie batterie</span>
+                <span class="lbl">Énergie batterie</span>
                 <span class="val" id="stat-kwh-bat">25.7 kWh</span>
             </div>
             <div style="text-align:right;">
-                <span style="color:var(--text-secondary); font-size:0.75rem;">Énergie prise (est.)</span>
+                <span class="lbl">Énergie prise (est.)</span>
                 <span class="val" id="stat-kwh-grid">30.3 kWh</span>
             </div>
         </div>
@@ -488,19 +656,19 @@
     <!-- Tableau des temps de charge -->
     <div class="card">
         <div class="time-row">
-            <span class="card-title">Temps à programmer</span>
+            <span class="card-title">Programmation</span>
             <div style="display:flex; align-items:center; gap:8px;">
-                <label for="start-time" style="font-size:0.8rem; color:var(--text-secondary);">Début :</label>
-                <input type="time" id="start-time" value="22:00" onchange="calculate()">
+                <label for="end-time" style="font-size:0.8rem; color:var(--text-secondary);">Fin souhaitée :</label>
+                <input type="time" id="end-time" value="07:00" onchange="calculate()">
             </div>
         </div>
 
         <table class="results-table">
             <thead>
                 <tr>
-                    <th>Intensité</th>
+                    <th>Puissance / Intensité</th>
                     <th>Durée de charge</th>
-                    <th>Fin estimée</th>
+                    <th>Début à programmer</th>
                 </tr>
             </thead>
             <tbody id="results-body">
@@ -509,11 +677,87 @@
         </table>
     </div>
 
-    <!-- Paramètres avancés (SOH & Rendement) -->
+    <!-- Section Coût de la recharge & Comparatif Carburant -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">💰 Coût & Comparatif Carburant</span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);" id="range-added-badge">+163 km récupérés</span>
+        </div>
+
+        <div class="cost-inputs-grid">
+            <div class="cost-input-box">
+                <label for="elec-price">Tarif électricité</label>
+                <div class="input-unit-row">
+                    <input type="number" id="elec-price" step="0.001" min="0" max="5" value="0.165" oninput="saveCostParams()">
+                    <span>€/kWh</span>
+                </div>
+            </div>
+            <div class="cost-input-box">
+                <label for="fuel-price">Prix carburant (2,20 €/L)</label>
+                <div class="input-unit-row">
+                    <input type="number" id="fuel-price" step="0.01" min="0" max="10" value="2.20" oninput="saveCostParams()">
+                    <span>€/L</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cost-cards-row">
+            <div class="cost-result-box elec">
+                <div class="title">⚡ Coût Électricité</div>
+                <div class="amount" id="cost-elec-val">5,00 €</div>
+                <div class="sub" id="cost-elec-sub">Pour 30,3 kWh tirés au compteur</div>
+            </div>
+            <div class="cost-result-box fuel">
+                <div class="title">⛽ Équiv. Thermique</div>
+                <div class="amount" id="cost-fuel-val">21,52 €</div>
+                <div class="sub" id="cost-fuel-sub">Pour 163 km (conso 6,0 L/100)</div>
+            </div>
+        </div>
+
+        <div class="savings-banner">
+            <span class="lbl">Économie réalisée sur cette charge</span>
+            <span class="val" id="cost-savings-val">+16,52 €</span>
+        </div>
+
+        <!-- Tableau comparatif détaillé -->
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>Indicateur (<span id="comp-km-label">163 km</span>)</th>
+                    <th>⚡ Électrique</th>
+                    <th>⛽ Thermique</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Consommation moyenne</td>
+                    <td id="comp-conso-elec">18,6 kWh/100</td>
+                    <td id="comp-conso-fuel">6,0 L/100</td>
+                </tr>
+                <tr>
+                    <td>Coût aux 100 km</td>
+                    <td id="comp-100km-elec" style="color:var(--success);">3,07 €</td>
+                    <td id="comp-100km-fuel" style="color:var(--fuel-color);">13,20 €</td>
+                </tr>
+                <tr>
+                    <td>Coût pour un plein complet (100%)</td>
+                    <td id="comp-full-elec">9,17 €</td>
+                    <td id="comp-full-fuel">43,56 €</td>
+                </tr>
+                <tr>
+                    <td>Coût de cette recharge</td>
+                    <td id="comp-charge-elec" style="color:var(--success);">5,00 €</td>
+                    <td id="comp-charge-fuel" style="color:var(--fuel-color);">21,52 €</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paramètres avancés (SOH, Rendement & Conso thermique) -->
     <details>
         <summary>
-            <span>⚙️ Paramètres batterie & pertes</span>
-            <span id="summary-soh">SOH 90% • Rendement 85%</span>
+            <span>⚙️ Paramètres batterie & équivalence</span>
+            <span id="summary-soh">SOH 90% • Rendement 84%</span>
         </summary>
         <div class="settings-grid">
             <div class="setting-item">
@@ -528,11 +772,19 @@
                 <span>Rendement chargeur (%)</span>
                 <input type="number" id="input-eff" step="1" min="60" max="100" onchange="saveCustomParams()">
             </div>
+            <div class="setting-item">
+                <span>Autonomie référence (100%) (km)</span>
+                <input type="number" id="input-range" step="5" min="100" max="800" onchange="saveCustomParams()">
+            </div>
+            <div class="setting-item">
+                <span>Conso. thermique équivalente (L/100km)</span>
+                <input type="number" id="input-fuel-conso" step="0.1" min="3" max="15" onchange="saveCustomParams()">
+            </div>
             <div class="note">
-                <strong>Pourquoi ces valeurs ?</strong><br>
-                • <strong>ZOE 2020 (125 000 km) :</strong> SOH estimé à ~90% (46,8 kWh utiles). Le chargeur Caméléon a un rendement plus faible à bas ampérage (~82-86%).<br>
-                • <strong>Tesla Model Y 2026 (LFP 60 kWh) :</strong> SOH estimé à ~99% (59,4 kWh utiles) et rendement AC élevé (~91%).<br>
-                <em>Vous pouvez ajuster ces chiffres si vous connaissez votre SOH exact.</em>
+                <strong>Bases de calcul intégrées :</strong><br>
+                • <strong>ZOE 2020 (52 kWh) :</strong> base 330 km à 100% (soit ~297 km réels avec SOH 90%). Équivalent thermique : citadine/polyvalente essence à 6,0 L/100 km.<br>
+                • <strong>Tesla Model Y 2026 (60 kWh) :</strong> base 450 km à 100%. Équivalent thermique : SUV familial essence à 7,0 L/100 km.<br>
+                • <strong>Bornes 7 kW et 11 kW :</strong> la ZOE accepte jusqu'à 11 kW (et même 22 kW) en triphasé. La Tesla Model Y accepte 7 kW en monophasé 32A et 11 kW en triphasé 16A.
             </div>
         </div>
     </details>
@@ -544,31 +796,49 @@
         zoe: {
             name: 'Renault ZOE R110',
             nominalCap: 52.0,
-            soh: 90,        // 125 000 km -> ~90% de capacité restante
-            efficiency: 84, // Le chargeur Caméléon de la ZOE a des pertes notables en monophasé 8A-16A
+            soh: 90,          // 125 000 km -> ~90% de capacité restante
+            efficiency: 84,   // Rendement Caméléon monophasé
+            nominalRange: 330,// 330 km annoncés pour 52 kWh
+            fuelConso: 6.0,   // Équivalent citadine essence (L/100km)
             defaultTarget: 80
         },
         tesla: {
             name: 'Tesla Model Y LFP',
             nominalCap: 60.0,
-            soh: 99,        // Véhicule 2026 récent
-            efficiency: 91, // Très bon rendement du chargeur embarqué Tesla
-            defaultTarget: 100 // Recommandation LFP
+            soh: 99,          // Véhicule 2026 récent
+            efficiency: 91,   // Rendement chargeur embarqué Tesla
+            nominalRange: 450,// 450 km annoncés pour 60 kWh
+            fuelConso: 7.0,   // Équivalent SUV familial essence (L/100km)
+            defaultTarget: 100
         }
     };
 
+    // Options de charge : prises domestiques/renforcées (8A-16A) + bornes domicile (7 kW et 11 kW)
+    const chargeModes = [
+        { id: '8A',  label: '8 A',   sub: 'Prise standard (1,84 kW)', powerKw: 1.84, isWallbox: false, type: '8A' },
+        { id: '10A', label: '10 A',  sub: 'Prise renforcée (2,30 kW)', powerKw: 2.30, isWallbox: false, type: '10A' },
+        { id: '12A', label: '12 A',  sub: 'CRO / Prise (2,76 kW)',    powerKw: 2.76, isWallbox: false, type: '12A' },
+        { id: '16A', label: '16 A',  sub: 'Green'Up (3,68 kW)',      powerKw: 3.68, isWallbox: false, type: '16A' },
+        { id: '7kW', label: '7 kW',  sub: 'Borne 32A mono (7,36 kW)', powerKw: 7.36, isWallbox: true,  type: '7kW' },
+        { id: '11kW',label: '11 kW', sub: 'Borne 16A tri (11,0 kW)', powerKw: 11.0, isWallbox: true,  type: '11kW' }
+    ];
+
     // Charger depuis localStorage si modifié par l'utilisateur
-    let profiles = JSON.parse(localStorage.getItem('ve_profiles')) || JSON.parse(JSON.stringify(defaultProfiles));
+    let profiles = JSON.parse(localStorage.getItem('ve_profiles_v2')) || JSON.parse(JSON.stringify(defaultProfiles));
     let currentVehicle = localStorage.getItem('ve_selected') || 'zoe';
 
-    const amperages = [8, 10, 12, 16];
-    const voltage = 230; // Tension secteur standard France
-
     function init() {
-        // Initialiser l'heure de début à l'heure actuelle arrondie ou 22:00
-        const savedStart = localStorage.getItem('ve_start_time');
-        if (savedStart) {
-            document.getElementById('start-time').value = savedStart;
+        const savedEnd = localStorage.getItem('ve_end_time');
+        if (savedEnd) {
+            document.getElementById('end-time').value = savedEnd;
+        }
+        const savedElecPrice = localStorage.getItem('ve_elec_price');
+        if (savedElecPrice !== null) {
+            document.getElementById('elec-price').value = savedElecPrice;
+        }
+        const savedFuelPrice = localStorage.getItem('ve_fuel_price');
+        if (savedFuelPrice !== null) {
+            document.getElementById('fuel-price').value = savedFuelPrice;
         }
         selectVehicle(currentVehicle, true);
     }
@@ -584,9 +854,10 @@
         document.getElementById('input-cap').value = p.nominalCap;
         document.getElementById('input-soh').value = p.soh;
         document.getElementById('input-eff').value = p.efficiency;
+        document.getElementById('input-range').value = p.nominalRange;
+        document.getElementById('input-fuel-conso').value = p.fuelConso;
 
         if (!isInit) {
-            // Ajuster la cible par défaut (80% Zoe, 100% Tesla LFP) si cohérent avec le niveau actuel
             const cur = parseInt(document.getElementById('slider-current').value);
             const newTarget = Math.max(cur + 5, p.defaultTarget);
             document.getElementById('slider-target').value = Math.min(100, newTarget);
@@ -600,7 +871,15 @@
         p.nominalCap = parseFloat(document.getElementById('input-cap').value) || defaultProfiles[currentVehicle].nominalCap;
         p.soh = parseFloat(document.getElementById('input-soh').value) || defaultProfiles[currentVehicle].soh;
         p.efficiency = parseFloat(document.getElementById('input-eff').value) || defaultProfiles[currentVehicle].efficiency;
-        localStorage.setItem('ve_profiles', JSON.stringify(profiles));
+        p.nominalRange = parseFloat(document.getElementById('input-range').value) || defaultProfiles[currentVehicle].nominalRange;
+        p.fuelConso = parseFloat(document.getElementById('input-fuel-conso').value) || defaultProfiles[currentVehicle].fuelConso;
+        localStorage.setItem('ve_profiles_v2', JSON.stringify(profiles));
+        calculate();
+    }
+
+    function saveCostParams() {
+        localStorage.setItem('ve_elec_price', document.getElementById('elec-price').value);
+        localStorage.setItem('ve_fuel_price', document.getElementById('fuel-price').value);
         calculate();
     }
 
@@ -643,25 +922,34 @@
         return `${h}h ${m.toString().padStart(2, '0')}m`;
     }
 
-    function formatEndTime(startTimeStr, durationHours) {
-        if (!startTimeStr) return "--:--";
-        const [startH, startM] = startTimeStr.split(':').map(Number);
-        const startTotalMin = startH * 60 + startM;
+    // Calcul de l'heure de DÉBUT à partir de l'heure de FIN souhaitée
+    function formatStartTime(endTimeStr, durationHours) {
+        if (!endTimeStr) return "--:--";
+        const [endH, endM] = endTimeStr.split(':').map(Number);
+        const endTotalMin = endH * 60 + endM;
         const durationMin = Math.round(durationHours * 60);
-        const endTotalMin = startTotalMin + durationMin;
+        let startTotalMin = endTotalMin - durationMin;
 
-        const daysAdded = Math.floor(endTotalMin / 1440);
-        const remMin = endTotalMin % 1440;
-        const endH = Math.floor(remMin / 60);
-        const endM = remMin % 60;
+        let daysBefore = 0;
+        while (startTotalMin < 0) {
+            startTotalMin += 1440;
+            daysBefore += 1;
+        }
 
-        const timeFormatted = `${endH.toString().padStart(2, '0')}h${endM.toString().padStart(2, '0')}`;
-        if (daysAdded === 1) {
-            return `${timeFormatted} <span class="end-day-tag">J+1</span>`;
-        } else if (daysAdded > 1) {
-            return `${timeFormatted} <span class="end-day-tag">J+${daysAdded}</span>`;
+        const startH = Math.floor(startTotalMin / 60);
+        const startM = startTotalMin % 60;
+
+        const timeFormatted = `${startH.toString().padStart(2, '0')}h${startM.toString().padStart(2, '0')}`;
+        if (daysBefore === 1) {
+            return `${timeFormatted} <span class="day-tag">Veille</span>`;
+        } else if (daysBefore > 1) {
+            return `${timeFormatted} <span class="day-tag">J-${daysBefore}</span>`;
         }
         return timeFormatted;
+    }
+
+    function formatEuro(val) {
+        return val.toFixed(2).replace('.', ',') + ' €';
     }
 
     function calculate() {
@@ -669,72 +957,126 @@
         const tgt = parseInt(document.getElementById('slider-target').value);
         const deltaPct = Math.max(0, tgt - cur);
 
+        const p = profiles[currentVehicle];
+
+        // Autonomie réelle à 100% ajustée au SOH
+        const effectiveFullRangeKm = p.nominalRange * (p.soh / 100);
+        const kmAdded = effectiveFullRangeKm * (deltaPct / 100);
+
         // Mise à jour visuelle des jauges
         document.getElementById('val-current').textContent = `${cur} %`;
         document.getElementById('val-target').textContent = `${tgt} %`;
         document.getElementById('bar-current').style.width = `${cur}%`;
         document.getElementById('bar-target').style.width = `${tgt}%`;
-        document.getElementById('stat-delta').textContent = `+${deltaPct} %`;
-
-        const p = profiles[currentVehicle];
+        document.getElementById('stat-delta').textContent = `+${deltaPct}% (+${Math.round(kmAdded)} km)`;
         document.getElementById('summary-soh').textContent = `SOH ${p.soh}% • Rendement ${p.efficiency}%`;
 
         // Calcul de l'énergie réelle à ajouter dans la batterie
         const usableCap = p.nominalCap * (p.soh / 100);
         const energyToBattery = usableCap * (deltaPct / 100);
 
-        // Énergie tirée à la prise (en tenant compte du rendement du chargeur)
-        // Note: à 8A sur ZOE, le rendement est encore un peu plus bas, on applique un léger facteur réaliste
         const baseEff = p.efficiency / 100;
         const energyFromGridAvg = energyToBattery / baseEff;
 
         document.getElementById('stat-kwh-bat').textContent = `${energyToBattery.toFixed(1)} kWh`;
         document.getElementById('stat-kwh-grid').textContent = `${energyFromGridAvg.toFixed(1)} kWh`;
 
-        const startTimeStr = document.getElementById('start-time').value;
-        localStorage.setItem('ve_start_time', startTimeStr);
+        const endTimeStr = document.getElementById('end-time').value;
+        localStorage.setItem('ve_end_time', endTimeStr);
 
         const tbody = document.getElementById('results-body');
         tbody.innerHTML = '';
 
-        amperages.forEach(amp => {
-            const powerKw = (voltage * amp) / 1000;
-
-            // Ajustement subtil du rendement selon l'ampérage (pertes fixes ~250-350W pendant la charge)
+        chargeModes.forEach(mode => {
+            // Ajustement subtil du rendement selon la puissance (pertes fixes ~250-350W)
             let effMultiplier = 1.0;
             if (currentVehicle === 'zoe') {
-                if (amp === 8) effMultiplier = 0.94;
-                if (amp === 10) effMultiplier = 0.97;
-                if (amp === 16) effMultiplier = 1.02;
+                if (mode.type === '8A') effMultiplier = 0.94;
+                else if (mode.type === '10A') effMultiplier = 0.97;
+                else if (mode.type === '16A') effMultiplier = 1.02;
+                else if (mode.type === '7kW') effMultiplier = 1.05;
+                else if (mode.type === '11kW') effMultiplier = 1.07;
             } else {
-                if (amp === 8) effMultiplier = 0.97;
-                if (amp === 16) effMultiplier = 1.01;
+                if (mode.type === '8A') effMultiplier = 0.97;
+                else if (mode.type === '16A') effMultiplier = 1.01;
+                else if (mode.type === '7kW') effMultiplier = 1.03;
+                else if (mode.type === '11kW') effMultiplier = 1.04;
             }
 
             const effectiveEff = Math.min(0.96, baseEff * effMultiplier);
             const gridKwh = energyToBattery / effectiveEff;
-            let durationHours = gridKwh / powerKw;
+            let durationHours = gridKwh / mode.powerKw;
 
-            // Ajout d'environ 15 min si cible = 100% pour l'équilibrage des cellules (surtout LFP)
+            // Marge d'équilibrage si cible = 100%
             if (tgt === 100 && deltaPct > 0) {
                 durationHours += (currentVehicle === 'tesla' ? 0.30 : 0.25);
             }
 
             const row = document.createElement('tr');
+            if (mode.isWallbox) row.classList.add('wallbox-row');
+
             row.innerHTML = `
                 <td>
-                    <span class="amp-badge">${amp} A</span>
-                    <span class="power-sub">${powerKw.toFixed(2)} kW</span>
+                    <span class="amp-badge ${mode.isWallbox ? 'wallbox' : ''}">${mode.label}</span>
+                    <span class="power-sub">${mode.sub}</span>
                 </td>
                 <td>
                     <span class="duration-val">${formatDuration(durationHours)}</span>
                 </td>
                 <td>
-                    <span class="end-time-val">${formatEndTime(startTimeStr, durationHours)}</span>
+                    <span class="start-time-val">${formatStartTime(endTimeStr, durationHours)}</span>
                 </td>
             `;
             tbody.appendChild(row);
         });
+
+        // --- CALCULS COÛTS & COMPARATIF CARBURANT ---
+        const elecPrice = parseFloat(document.getElementById('elec-price').value) || 0;
+        const fuelPrice = parseFloat(document.getElementById('fuel-price').value) || 0;
+
+        // Coût électricité pour cette recharge (sur base énergie tirée au compteur)
+        const chargeElecCost = energyFromGridAvg * elecPrice;
+
+        // Coût carburant équivalent pour parcourir exactement les km ajoutés
+        const litersEquivalent = (kmAdded / 100) * p.fuelConso;
+        const chargeFuelCost = litersEquivalent * fuelPrice;
+
+        const savings = chargeFuelCost - chargeElecCost;
+
+        // Coûts aux 100 km
+        const elecKwhPer100 = (usableCap / baseEff) / effectiveFullRangeKm * 100;
+        const cost100KmElec = (elecKwhPer100 * elecPrice);
+        const cost100KmFuel = (p.fuelConso * fuelPrice);
+
+        // Coûts pour un plein complet (0 -> 100%)
+        const fullChargeElecCost = (usableCap / baseEff) * elecPrice;
+        const fullChargeFuelCost = (effectiveFullRangeKm / 100) * p.fuelConso * fuelPrice;
+
+        // Mise à jour DOM Coûts
+        document.getElementById('range-added-badge').textContent = `+${Math.round(kmAdded)} km récupérés`;
+        document.getElementById('cost-elec-val').textContent = formatEuro(chargeElecCost);
+        document.getElementById('cost-elec-sub').textContent = `Pour ${energyFromGridAvg.toFixed(1)} kWh au compteur`;
+
+        document.getElementById('cost-fuel-val').textContent = formatEuro(chargeFuelCost);
+        document.getElementById('cost-fuel-sub').textContent = `Soit ${litersEquivalent.toFixed(1)} L pour ${Math.round(kmAdded)} km`;
+
+        const savingsEl = document.getElementById('cost-savings-val');
+        savingsEl.textContent = (savings >= 0 ? '+' : '') + formatEuro(savings);
+        savingsEl.style.color = savings >= 0 ? 'var(--success)' : 'var(--accent-tesla)';
+
+        // Mise à jour Tableau Comparatif
+        document.getElementById('comp-km-label').textContent = `${Math.round(kmAdded)} km`;
+        document.getElementById('comp-conso-elec').textContent = `${elecKwhPer100.toFixed(1)} kWh/100`;
+        document.getElementById('comp-conso-fuel').textContent = `${p.fuelConso.toFixed(1)} L/100`;
+
+        document.getElementById('comp-100km-elec').textContent = formatEuro(cost100KmElec);
+        document.getElementById('comp-100km-fuel').textContent = formatEuro(cost100KmFuel);
+
+        document.getElementById('comp-full-elec').textContent = formatEuro(fullChargeElecCost);
+        document.getElementById('comp-full-fuel').textContent = formatEuro(fullChargeFuelCost);
+
+        document.getElementById('comp-charge-elec').textContent = formatEuro(chargeElecCost);
+        document.getElementById('comp-charge-fuel').textContent = formatEuro(chargeFuelCost);
     }
 
     init();
